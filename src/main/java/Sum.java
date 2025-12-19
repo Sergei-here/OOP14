@@ -8,12 +8,29 @@ public class Sum {
             return;
         }
 
-        for (String arr : args)
-            try {
-                double currentNumber = Double.parseDouble(arr);
-                sum = sum + currentNumber;
-            } catch (NumberFormatException ignored) {
+        for (String arr : args) {
+            String digits = extractDigitsRegex(arr);
+
+            // Если строка содержит цифры
+            if (!digits.isEmpty()) {
+                try {
+                    // Преобразуем в число и добавляем к сумме
+                    double currentNumber = Double.parseDouble(digits);
+                    sum = sum + currentNumber;
+                } catch (NumberFormatException e) {
+                    System.err.println("Не удалось преобразовать '" + digits + "'"); // на тот случай если всё же не удалось преобразовать
+                }
             }
+        }
         System.out.println(sum);
+    }
+
+
+    private static String extractDigitsRegex(String str) {
+        if (str == null) {
+            return "";
+        }
+        // Удаляем всё, кроме цифр
+        return str.replaceAll("[^0-9]", "");
     }
 }
